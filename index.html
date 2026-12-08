@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack | Personal Finance</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="logo">F</span><span>FinTrack<small>PERSONAL FINANCE</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#dashboard" class="nav-link active"><span>▦</span> Dashboard</a>
+      <a href="#assistant" class="nav-link"><span>✧</span> Chat Assistant</a>
+      <a href="#transactions" class="nav-link"><span>⇄</span> Transactions</a>
+      <a href="#budget" class="nav-link"><span>◎</span> Budget</a>
+      <a href="#reports" class="nav-link"><span>▥</span> Reports</a>
+    </nav>
+    <div class="side-note">● Local storage<br><small>Data stays in this browser.</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>PERSONAL WORKSPACE</span><span id="today-label"></span></header>
+    <section id="dashboard" class="page">
+      <div class="heading"><div><p class="eyebrow">OVERVIEW</p><h1>Financial dashboard</h1><p>Keep track of your money, one transaction at a time.</p></div><a class="btn" href="#assistant">✧ Open assistant</a></div>
+      <div class="stats">
+        <article class="panel balance"><span>Total balance</span><h2 id="balance">RM 0.00</h2><small>All recorded income − expenses</small></article>
+        <article class="panel"><span>Total income</span><h2 class="positive" id="income">RM 0.00</h2><small>All recorded income</small></article>
+        <article class="panel"><span>Total expenses</span><h2 class="negative" id="expenses">RM 0.00</h2><small>All recorded expenses</small></article>
+      </div>
+      <div class="two-cols">
+        <article class="panel"><h3>Last 7 days</h3><p class="muted">Daily expenses</p><div id="weekly-chart" class="chart"></div></article>
+        <article class="panel"><h3>Spending categories</h3><p class="muted">This month</p><div id="category-chart"></div></article>
+      </div>
+      <article class="panel"><div class="section-head"><h3>Recent transactions</h3><a href="#transactions">View all →</a></div><div id="recent-list"></div></article>
+    </section>
+    <section id="assistant" class="page" hidden>
+      <div class="heading"><div><p class="eyebrow">QUICK ENTRY</p><h1>Chat assistant</h1><p>Type a simple keyword to record or check your finances.</p></div></div>
+      <article class="panel chat-panel">
+        <div class="chat-head"><span class="logo">✧</span><div><strong>FinTrack Assistant</strong><small>Keyword-based · No AI API</small></div></div>
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+        <div class="quick-actions" id="quick-actions"><button type="button">gaji RM1500</button><button type="button">makan RM10</button><button type="button">minyak RM30</button><button type="button">baki</button><button type="button">belanja hari ini</button><button type="button">bajet RM500</button></div>
+        <form id="chat-form" class="chat-form"><input id="chat-input" aria-label="Chat message" placeholder="Contoh: makan RM10" autocomplete="off" maxlength="160" required><button class="btn" type="submit">Send ↗</button></form>
+        <p class="muted hint">Satu transaksi bagi setiap mesej. Contoh: makan 10, minyak 30, gaji RM1500, baki.</p>
+      </article>
+    </section>
+    <section id="transactions" class="page" hidden>
+      <div class="heading"><div><p class="eyebrow">YOUR RECORDS</p><h1>Transactions</h1><p>Add, edit or delete your financial records.</p></div></div>
+      <article class="panel"><h3 id="form-title">Add transaction</h3>
+        <form id="transaction-form" class="transaction-form">
+          <label>Type<select id="tx-type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+          <label>Description<input id="tx-description" required maxlength="80" placeholder="Makan"></label>
+          <label>Category<select id="tx-category"></select></label>
+          <label>Amount (RM)<input id="tx-amount" type="number" min="0.01" max="99999999" step="0.01" required placeholder="10.00"></label>
+          <label>Date<input id="tx-date" type="date" required></label>
+          <div class="form-actions"><button class="btn" type="submit" id="save-tx">Add transaction</button><button class="btn secondary" type="button" id="cancel-edit" hidden>Cancel</button></div>
+        </form>
+      </article>
+      <article class="panel"><div class="section-head"><h3>Transaction history</h3><select id="tx-filter" aria-label="Filter transactions"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select></div><div id="transaction-list"></div></article>
+    </section>
+    <section id="budget" class="page" hidden>
+      <div class="heading"><div><p class="eyebrow">PLAN AHEAD</p><h1>Monthly budget</h1><p>Set a spending limit for the selected month.</p></div></div>
+      <article class="panel"><form id="budget-form" class="transaction-form"><label>Month<input id="budget-month" type="month" required></label><label>Budget (RM)<input id="budget-amount" type="number" min="0.01" max="99999999" step="0.01" required></label><div class="form-actions"><button class="btn" type="submit">Save budget</button></div></form></article>
+      <article class="panel"><h3>Budget overview</h3><div class="stats budget-stats"><div><span>Budget limit</span><h2 id="budget-limit">—</h2></div><div><span>Spent</span><h2 id="budget-spent">RM 0.00</h2></div><div><span>Remaining</span><h2 id="budget-remaining">—</h2></div></div><div class="progress"><div id="budget-progress"></div></div><p id="budget-status" class="muted"></p></article>
+    </section>
+    <section id="reports" class="page" hidden>
+      <div class="heading"><div><p class="eyebrow">INSIGHTS</p><h1>Financial reports</h1><p>Review your recorded income and expenses.</p></div><select id="report-period" aria-label="Report period"><option value="today">Today</option><option value="week">Last 7 days</option><option value="month" selected>This month</option><option value="all">All time</option></select></div>
+      <div class="stats"><article class="panel"><span>Income</span><h2 id="report-income" class="positive">RM 0.00</h2></article><article class="panel"><span>Expenses</span><h2 id="report-expenses" class="negative">RM 0.00</h2></article><article class="panel"><span>Net cash flow</span><h2 id="report-net">RM 0.00</h2></article></div>
+      <article class="panel"><h3>Expenses by category</h3><div id="report-categories"></div></article>
+      <article class="panel"><h3>Period transactions</h3><div id="report-list"></div></article>
+    </section>
+    <footer>FinTrack · Personal finance tracker · MYR</footer>
+  </main>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
